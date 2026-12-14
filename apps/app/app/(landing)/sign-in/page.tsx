@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 	title: "Sign in",
 };
 
+export const dynamic = "force-dynamic";
+
 type SignInOptions = {
 	google: boolean;
 	microsoft: boolean;
