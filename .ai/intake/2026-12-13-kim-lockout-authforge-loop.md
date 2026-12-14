@@ -65,3 +65,23 @@ existing super-admin credential, no SSO hop.
 4. `bill@sharkwheel.com` user row exists (hand-made id, created
    2026-10-22) — out of scope, flagged only.
 5. `feat/magiclink-signin` (18 commits) still unmerged — unrelated.
+
+## Follow-up resolved (same day)
+
+- `/sign-in` now calls `await connection()` inside the Suspensed
+
+## Follow-up resolved (same day)
+
+- `/sign-in` now calls `await connection()` inside the Suspense'd
+  `SignIn` component — per-request render under `cacheComponents`
+  (route-level `dynamic` is banned in Next 16 + cacheComponents;
+  first attempt failed the Turbopack build). Commits `2e3ef59` +
+  `01ce47b`. Verified live on staging: deleting the ssoProvider row
+  flipped the page to the password form with no rebuild.
+- Staging `sso_mindbyndr_staging` row also deleted — environments match.
+- Prod `app` redeployed with the fix (deployment 7d69cebd, SUCCESS):
+  password form live, no SSO button, `/api/auth/ok` healthy.
+- Kim notified by email draft `r-563178345656515217`.
+- Local test Postgres on :15433 had died; a fresh pg0 instance was
+  stood up at /tmp/crm_test_pg for the suite (ephemeral — rebuild
+  with `bun run db:test` after reboot).
