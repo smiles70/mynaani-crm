@@ -1,6 +1,7 @@
 import type { MailboxProviderId } from "@crm/auth/scopes";
 import type { Metadata } from "next";
 import { redirect, unstable_rethrow } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { AuthHeading, AuthShell } from "@/components/auth-shell";
 import { getSession } from "@/lib/session";
@@ -12,8 +13,6 @@ import { type SsoProvider, SsoSignIn } from "./sso-sign-in";
 export const metadata: Metadata = {
 	title: "Sign in",
 };
-
-export const dynamic = "force-dynamic";
 
 type SignInOptions = {
 	google: boolean;
@@ -64,6 +63,7 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
 async function SignIn({
 	searchParams,
 }: Pick<PageProps<"/sign-in">, "searchParams">) {
+	await connection();
 	const [session, options, { method }] = await Promise.all([
 		currentSession(),
 		signInOptions(),
